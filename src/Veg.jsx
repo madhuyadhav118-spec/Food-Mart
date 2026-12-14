@@ -140,7 +140,7 @@ function Veg() {
     
     <div className="veg-container">
 
-      <ToastContainer position="top-center" autoClose={2000} />
+      <ToastContainer position="top-right" autoClose={2000} />
 
       <header className="veg-header">
         <div>

@@ -102,7 +102,9 @@
 
 import React from 'react';
 import './Cart.css';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { toast, ToastContainer } from 'react-toastify';
+import { clear, decrementQuantity, incrementQuantity, removeFromCart } from './CartSlice';
 
 function Cart() {
   const cartItems = useSelector(globalState => globalState.cart);
@@ -111,9 +113,12 @@ function Cart() {
     (sum, item) => sum + item.price * item.quantity,
     0
   );
+  let dispatch = useDispatch();
 
   return (
     <div className="cart-container">
+
+      <ToastContainer position='top-right' autoClose={3000}/>
 
       <div className="cart-heading">
         <h1>My Shopping Cart 🛒</h1>
@@ -138,6 +143,11 @@ function Cart() {
               <span>{cartItems.length} Products</span>
             </div>
 
+              <button onClick={() => {dispatch(clear());}}>  
+                Clear Cart
+              </button> 
+
+
             {cartItems.map(item => (
 
               <div className="cart-product-card" key={item.id}>
@@ -159,7 +169,18 @@ function Cart() {
 
                   <div className="cart-product-meta">
                     <span>Price: ₹{item.price}</span>
+
+                    <button onClick={() => {dispatch(decrementQuantity(item));}}>  
+                -
+              </button> 
+
+
                     <span>Quantity: {item.quantity}</span>
+
+                <button onClick={() => {dispatch(incrementQuantity(item));}}>  
+                +
+              </button> 
+
                   </div>
 
                   <div className="cart-product-bottom">
@@ -168,7 +189,8 @@ function Cart() {
                       ₹{item.price * item.quantity}
                     </h3>
 
-                    <button className="cart-remove-btn">
+                    <button className="cart-remove-btn" onClick={() => {dispatch(removeFromCart(item));
+                      toast.error(`Product ${item.name} removed from cart successfully!`);}}> 
                       🗑 Remove
                     </button>
 
