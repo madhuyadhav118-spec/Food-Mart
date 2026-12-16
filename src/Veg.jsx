@@ -14,7 +14,7 @@ function Veg() {
     {
       id: 1,
       name: 'Tomato',
-      price: 30,
+      price: 1,
       quantity: '1 kg',
       image: 'https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=500',
       description: 'Fresh and juicy red tomatoes'

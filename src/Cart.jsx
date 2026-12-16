@@ -1,110 +1,9 @@
-
-// import React, { useState } from 'react';
-// import './Cart.css';
-// import { useSelector } from 'react-redux';
-
-// function Cart() {
-
-//  let cartItems = useSelector(globalState => globalState.cart);
-//   return (
-//     <div className="cart-container">
-
-//       <h1>My Shopping Cart</h1>
-//       <p className="cart-subtitle">
-//         Review your items before checkout
-//       </p>
-
-//       {cartItems.length === 0 ? (
-//         <h2 className="empty-cart">Your Cart is Empty!</h2>
-//       ) : (
-//         <>
-//           <div className="cart-table-wrapper">
-//             <table className="cart-table">
-//               <thead>
-//                 <tr>
-//                   <th>Product Name</th>
-//                   <th>Price</th>
-//                   <th>Quantity</th>
-//                   <th>Total Price</th>
-//                   <th>Action</th>
-//                 </tr>
-//               </thead>
-
-//               <tbody>
-//                 {cartItems.map(item => (
-//                   <tr key={item.id}>
-//                     <td className="product-name">
-//                       {item.name}
-//                     </td>
-
-//                     <td>₹{item.price}</td>
-
-//                     <td>
-//                       <div className="quantity-control">
-//                         <button onClick={() => decreaseQuantity(item.id)}>
-//                           -
-//                         </button>
-
-//                         <span>{item.quantity}</span>
-
-//                         <button onClick={() => increaseQuantity(item.id)}>
-//                           +
-//                         </button>
-//                       </div>
-//                     </td>
-
-//                     <td className="item-total">
-//                       ₹{item.price * item.quantity}
-//                     </td>
-
-//                     <td>
-//                       <button
-//                         className="remove-btn"
-//                         onClick={() => removeItem(item.id)}
-//                       >
-//                         Remove
-//                       </button>
-//                     </td>
-//                   </tr>
-//                 ))}
-//               </tbody>
-//             </table>
-//           </div>
-
-//           <div className="cart-summary">
-//             <h2>Order Summary</h2>
-
-//             <div className="summary-row">
-//               <span>Total Products</span>
-//               <span>{cartItems.reduce(
-//                 (sum, item) => sum + item.quantity, 0
-//               )}</span>
-//             </div>
-
-//             {/* <div className="summary-row grand-total">
-//               <span>Grand Total</span>
-//               <span>₹{grandTotal}</span>
-//             </div> */}
-
-//             <button className="checkout-btn">
-//               Proceed to Checkout
-//             </button>
-//           </div>
-//         </>
-//       )}
-
-//     </div>
-//   );
-// }
-
-// export default Cart;
-
-
 import React from 'react';
 import './Cart.css';
 import { useDispatch, useSelector } from 'react-redux';
 import { toast, ToastContainer } from 'react-toastify';
 import { clear, decrementQuantity, incrementQuantity, removeFromCart } from './CartSlice';
+import QRCode from 'react-qr-code';
 
 function Cart() {
   const cartItems = useSelector(globalState => globalState.cart);
@@ -199,6 +98,7 @@ function Cart() {
                 </div>
 
               </div>
+              
 
             ))}
 
@@ -233,19 +133,31 @@ function Cart() {
               <strong>₹{grandTotal}</strong>
             </div>
 
-            <button className="checkout-btn">
+            
+            <QRCode value = {`upi://pay?pa=7989475709@nyes&pn=Madhu Store&am=${grandTotal.toFixed(2)}&cu=INR`} />
+            <p>UPI ID : merchant@upi</p>
+           
+
+            {/* <button className="checkout-btn">
               Proceed to Checkout →
-            </button>
+            </button> */}
+
+            
+    
 
             <p className="secure-message">
               🔒 Safe and Secure Shopping
             </p>
 
           </div>
+          
 
         </div>
+        
 
+        
       )}
+      
 
     </div>
   );
