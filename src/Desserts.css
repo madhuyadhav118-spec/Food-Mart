@@ -1,0 +1,167 @@
+
+.dessert-container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 30px 5%;
+  box-sizing: border-box;
+  background: #fff9f5;
+}
+
+.dessert-header {
+  background: linear-gradient(120deg, #5c1c35, #bd5575);
+  padding: 45px;
+  border-radius: 18px;
+  color: white;
+  margin-bottom: 35px;
+}
+
+.dessert-tag {
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  color: #ffe0e8;
+}
+
+.dessert-header h1 {
+  font-size: 36px;
+  margin: 12px 0;
+}
+
+.dessert-header p {
+  font-size: 16px;
+  color: #ffe9ef;
+}
+
+.dessert-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.dessert-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dessert-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.13);
+}
+
+.dessert-image-box {
+  height: 190px;
+  position: relative;
+  overflow: hidden;
+}
+
+.dessert-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.dessert-card:hover img {
+  transform: scale(1.07);
+}
+
+.dessert-label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #fff;
+  color: #9c3155;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  z-index: 1;
+}
+
+.dessert-info {
+  padding: 18px;
+}
+
+.dessert-info h3 {
+  font-size: 20px;
+  color: #3b2430;
+  margin: 0 0 10px;
+}
+
+.dessert-description {
+  font-size: 13px;
+  color: #777;
+  min-height: 36px;
+  line-height: 1.5;
+}
+
+.dessert-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.dessert-bottom h2 {
+  color: #a52c56;
+  font-size: 23px;
+  margin: 0;
+}
+
+.dessert-quantity {
+  font-size: 12px;
+  color: #888;
+}
+
+.dessert-bottom button {
+  background: #a52c56;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.dessert-bottom button:hover {
+  background: #711a39;
+}
+
+@media (max-width: 1024px) {
+  .dessert-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .dessert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .dessert-header {
+    padding: 30px 20px;
+  }
+
+  .dessert-header h1 {
+    font-size: 27px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dessert-container {
+    padding: 15px;
+  }
+
+  .dessert-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dessert-image-box {
+    height: 220px;
+  }
+}

@@ -305,4 +305,160 @@
   .cart-summary {
     padding: 18px;
   }
+
+  
+}
+
+
+/* Clear Cart Button */
+
+.clear-cart-btn {
+  display: block;
+  margin: 0 0 20px auto;
+  padding: 10px 18px;
+  background: #fff0f0;
+  color: #e23744;
+  border: 1px solid #ffd1d5;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.clear-cart-btn:hover {
+  background: #e23744;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(226, 55, 68, 0.2);
+}
+
+/* Quantity Controls */
+
+.quantity-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: white;
+}
+
+.quantity-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.minus-btn {
+  background: #f1f5f2;
+  color: #333;
+}
+
+.minus-btn:hover:not(:disabled) {
+  background: #e23744;
+  color: white;
+}
+
+.plus-btn {
+  background: #e8f7ee;
+  color: #168b38;
+}
+
+.plus-btn:hover {
+  background: #168b38;
+  color: white;
+}
+
+.quantity-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.quantity-value {
+  min-width: 42px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: bold;
+  color: #222;
+  background: white;
+}
+
+/* Product Price */
+
+.cart-price {
+  font-weight: 600;
+  color: #168b38;
+}
+
+/* Quantity Section */
+
+.cart-product-meta {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  color: #555;
+  font-size: 14px;
+}
+
+/* Remove Button */
+
+.cart-remove-btn {
+  background: #fff5f5;
+  border: 1px solid #ffd1d5;
+  color: #e23744;
+  padding: 9px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.cart-remove-btn:hover {
+  background: #e23744;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Cart Product Card Hover */
+
+.cart-product-card {
+  transition: background 0.3s ease;
+  border-radius: 10px;
+}
+
+.cart-product-card:hover {
+  background: #fbfdfb;
+}
+
+/* Responsive Quantity Controls */
+
+@media (max-width: 550px) {
+
+  .cart-product-meta {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .quantity-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .quantity-value {
+    min-width: 35px;
+  }
+
+  .clear-cart-btn {
+    font-size: 12px;
+    padding: 9px 13px;
+  }
+
 }

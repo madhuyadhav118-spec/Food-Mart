@@ -4,11 +4,14 @@ import { BrowserRouter, Link, Route, Routes, Navigate } from "react-router-dom";
 import Home from "./Home";
 import Veg from "./Veg";
 import NonVeg from "./NonVeg";
+import Desserts from './Desserts';
+import Drinks from './Drinks';
 import AboutUs from "./AboutUs";
 import Cart from "./Cart";
 
 import "./App.css";
 import { useSelector } from "react-redux";
+import { FaCarrot, FaDrumstickBite, FaGlassWhiskey, FaHome, FaIceCream } from "react-icons/fa";
 
 function App() {
 
@@ -31,15 +34,22 @@ function App() {
           <div className="nav-links">
 
             <Link to="/home" className="nav-link">
-              Home
+              <FaHome/>   Home
             </Link>
 
             <Link to="/veg" className="nav-link">
-              🥦 Veg
+            <FaCarrot />   Veg
             </Link>
 
             <Link to="/nonveg" className="nav-link">
-              🍗 NonVeg
+              <FaDrumstickBite />   NonVeg
+            </Link>
+
+            <Link to="/desserts" className="nav-link">
+                <FaIceCream/>  Desserts
+            </Link>
+            <Link to="/drinks" className="nav-link">
+                <FaGlassWhiskey/>  Drinks
             </Link>
 
             <Link to="/cart" className="nav-link">
@@ -69,6 +79,10 @@ function App() {
             <Route path="/veg" element={<Veg />} />
 
             <Route path="/nonveg" element={<NonVeg />} />
+
+            <Route path="/desserts" element={<Desserts />} />
+
+            <Route path="/drinks" element={<Drinks />} />
 
             <Route path="/cart" element={<Cart />} />
 

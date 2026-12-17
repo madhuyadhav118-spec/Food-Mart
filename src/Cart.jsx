@@ -42,9 +42,15 @@ function Cart() {
               <span>{cartItems.length} Products</span>
             </div>
 
-              <button onClick={() => {dispatch(clear());}}>  
-                Clear Cart
-              </button> 
+              <button
+                className="clear-cart-btn"
+                onClick={() => {
+                  dispatch(clear());
+                  toast.info("Cart cleared successfully!");
+                }}
+                    >
+              🗑 Clear Cart
+            </button>
 
 
             {cartItems.map(item => (
@@ -67,18 +73,33 @@ function Cart() {
                   </p>
 
                   <div className="cart-product-meta">
-                    <span>Price: ₹{item.price}</span>
 
-                    <button onClick={() => {dispatch(decrementQuantity(item));}}>  
-                -
-              </button> 
+                    <span className="cart-price">
+                      Price: ₹{item.price}
+                    </span>
 
+                    <div className="quantity-control">
 
-                    <span>Quantity: {item.quantity}</span>
+                      <button
+                        className="quantity-btn minus-btn"
+                        onClick={() => dispatch(decrementQuantity(item))}
+                        // disabled={item.quantity <= 1}
+                      >
+                        −
+                      </button>
 
-                <button onClick={() => {dispatch(incrementQuantity(item));}}>  
-                +
-              </button> 
+                      <span className="quantity-value">
+                        {item.quantity}
+                      </span>
+
+                      <button
+                        className="quantity-btn plus-btn"
+                        onClick={() => dispatch(incrementQuantity(item))}
+                      >
+                        +
+                      </button>
+
+                    </div>
 
                   </div>
 
